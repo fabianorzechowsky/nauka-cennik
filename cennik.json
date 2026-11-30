@@ -1,0 +1,34 @@
+{
+  "plany": [
+    {
+      "nazwa": "Start",
+      "opis": "Na początek i do codziennych, małych zadań.",
+      "cenaMiesiac": 49,
+      "cenaRok": 50,
+      "popularny": false,
+      "przycisk": "Zacznij za darmo",
+      "naglowekFunkcji": "W planie otrzymujesz:",
+      "funkcje": ["Podstawowe funkcje", "1 projekt", "Materiały na start"]
+    },
+    {
+      "nazwa": "Plus",
+      "opis": "Więcej możliwości, kiedy chcesz działać na pełnych obrotach.",
+      "cenaMiesiac": 39,
+      "cenaRok": 31,
+      "popularny": true,
+      "przycisk": "Wybieram Plus",
+      "naglowekFunkcji": "Wszystko z planu Start oraz:",
+      "funkcje": ["Nielimitowane projekty", "Zaawansowane narzędzia", "Priorytetowe wsparcie"]
+    },
+    {
+      "nazwa": "Zespół",
+      "opis": "Wspólna przestrzeń i narzędzia dla całego zespołu.",
+      "cenaMiesiac": 89,
+      "cenaRok": 71,
+      "popularny": false,
+      "przycisk": "Wybieram Zespół",
+      "naglowekFunkcji": "Wszystko z planu Plus oraz:",
+      "funkcje": ["Do 10 osób w zespole", "Współdzielenie projektów", "Indywidualne wdrożenie"]
+    }
+  ]
+}

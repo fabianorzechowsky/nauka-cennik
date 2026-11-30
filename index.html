@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pl">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Cennik | DobryPlan</title>
+	<style>
+		:root{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#182238;background:#f7f8fc;font-synthesis:none;font-size:16px}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#e9e7ff,transparent 42%),#f7f8fc}.shell{width:min(1080px,calc(100% - 40px));margin:auto}header{height:82px;display:flex;align-items:center}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font-weight:800;letter-spacing:-.04em}.logo{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:#6158e8;color:white}.hero{text-align:center;padding:56px 0 38px}.eyebrow{color:#6158e8;text-transform:uppercase;letter-spacing:.15em;font-size:.75rem;font-weight:800}h1{font-size:clamp(2.5rem,6vw,4rem);line-height:1.08;letter-spacing:-.065em;margin:12px 0} .hero p{color:#687286;margin:0;font-size:1.06rem}.toggle{display:inline-flex;gap:4px;padding:5px;margin-top:24px;border:1px solid #e4e6ef;background:white;border-radius:12px}.toggle button{border:0;background:transparent;color:#687286;border-radius:8px;padding:9px 13px;font:inherit;font-size:.86rem;cursor:pointer}.toggle button[aria-pressed=true]{background:#eeedff;color:#4e46ca;font-weight:750}.save{color:#16835d;font-size:.74rem;font-weight:800}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}.card{position:relative;padding:27px;border:1px solid #e5e7ef;background:#fff;border-radius:19px;box-shadow:0 12px 35px #1720330b}.card.popular{border:2px solid #6158e8;box-shadow:0 18px 45px #6158e81b}.badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#6158e8;color:#fff;padding:4px 12px;border-radius:30px;font-size:.72rem;font-weight:800}.card h2{margin:0;font-size:1.15rem}.desc{min-height:48px;color:#687286;font-size:.9rem;margin:7px 0 20px}.price{display:flex;align-items:baseline;gap:6px}.amount{font-size:2.55rem;font-weight:850;letter-spacing:-.07em;line-height:1}.period{font-size:.84rem;color:#687286}.billing{min-height:23px;margin-top:6px;color:#687286;font-size:.77rem}.cta{display:block;text-align:center;text-decoration:none;color:#182238;border:1px solid #dfe2eb;border-radius:10px;padding:11px;margin:17px 0 22px;font-size:.9rem;font-weight:750}.cta:hover{background:#f5f4ff}.popular .cta{background:#6158e8;color:#fff;border-color:#6158e8}.popular .cta:hover{background:#5047d4}.includes{font-size:.82rem;font-weight:750;margin:0 0 12px}ul{list-style:none;padding:0;margin:0;display:grid;gap:11px;color:#505a6d;font-size:.87rem}li:before{content:"✓";color:#16835d;font-weight:900;margin-right:9px}.note{text-align:center;color:#687286;font-size:.85rem;margin:27px 0 45px}.note a{color:#5149d4;font-weight:700;text-decoration:none}footer{border-top:1px solid #e5e7ef;padding:22px 0 28px;text-align:center;color:#687286;font-size:.8rem}@media(max-width:780px){.hero{padding-top:35px}.cards{grid-template-columns:1fr;max-width:520px;margin:auto;gap:20px}.desc{min-height:0}.card{padding:25px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+	</style>
+	<script src="script.js" defer></script>
+</head>
+<body>
+	<header class="shell"><a class="brand" href="#"><span class="logo" aria-hidden="true">✦</span>dobryplan</a></header>
+	<main class="shell">
+		<section class="hero" aria-labelledby="title">
+			<span class="eyebrow">Cennik</span>
+			<h1 id="title">Wybierz plan dla siebie</h1>
+			<p>Przejrzyste zasady i wszystko, czego potrzebujesz, by działać.</p>
+			<div class="toggle" role="group" aria-label="Okres rozliczeniowy">
+				<button type="button" data-period="monthly" aria-pressed="true">Miesięcznie</button>
+				<button type="button" data-period="yearly" aria-pressed="false">Rocznie <span class="save">−20%</span></button>
+			</div>
+		</section>
+		<section class="cards" id="cennik" aria-label="Plany i ceny"><!-- karty wstawia script.js z cennik.json --></section>
+		<p class="note">Masz pytania? <a href="mailto:kontakt@dobryplan.pl">Napisz do nas</a>.</p>
+	</main>
+	<footer><div class="shell">Ceny zawierają VAT. Plan możesz zmienić lub anulować w dowolnym momencie.</div></footer>
+	<script>
+		const buttons = document.querySelectorAll('[data-period]');
+		buttons.forEach((button) => button.addEventListener('click', () => {
+			const period = button.dataset.period;
+			buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+			document.querySelectorAll('.amount[data-monthly]').forEach((price) => { price.textContent = `${price.dataset[period]} zł`; });
+			document.querySelectorAll('.billing[data-monthly]').forEach((note) => { note.textContent = note.dataset[period]; });
+		}));
+	</script>
+</body>
+</html>

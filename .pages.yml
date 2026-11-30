@@ -1,0 +1,42 @@
+# Konfiguracja panelu Pages CMS (https://pagescms.org/docs)
+# Mówi panelowi: który plik klient może edytować i jakie pola ma zobaczyć.
+
+content:
+  - name: cennik
+    label: Cennik
+    type: file
+    path: cennik.json          # plik z danymi (format JSON rozpoznany po rozszerzeniu)
+    fields:
+      - name: plany            # = "plany" w cennik.json
+        label: Plany
+        type: object
+        list:                  # lista kart – klient może dodawać/usuwać/przesuwać
+          collapsible:
+            collapsed: true
+            summary: '{nazwa}'
+        fields:                # pola JEDNEJ karty
+          - name: nazwa
+            label: Nazwa planu
+            type: string
+          - name: opis
+            label: Opis
+            type: text
+          - name: cenaMiesiac
+            label: Cena przy płatności miesięcznej (zł/mies.)
+            type: number
+          - name: cenaRok
+            label: Cena przy płatności rocznej (zł/mies.)
+            type: number
+          - name: popularny
+            label: Wyróżniony (plakietka „Najczęściej wybierany”)
+            type: boolean
+          - name: przycisk
+            label: Tekst przycisku
+            type: string
+          - name: naglowekFunkcji
+            label: Nagłówek nad listą
+            type: string
+          - name: funkcje
+            label: Co zawiera plan
+            type: string
+            list: true         # lista tekstów (te z ✓)
